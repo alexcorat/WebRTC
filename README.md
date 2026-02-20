@@ -1,17 +1,24 @@
 # WebRTC
 دلایل اصلی نمایش IP اصلی با وجود VPN
-# 1. ابتدا مطمئن شو در محیط مجازی هستی (باید (tor_venv) ابتدای خط فرمان باشد)
-# اگر نیستی، فعالش کن:
-source tor_venv/bin/activate
+# 1. Create and activate virtual environment
+python3 -m venv tor_env
+source tor_env/bin/activate
 
-# 2. لیست کتابخانه‌های نصب شده را ببین
-pip list
+# 2. Install required Python packages
+pip install stem pysocks requests
 
-# 3. اگر stem در لیست نبود، آن را نصب کن
-pip install stem
+# 3. Install Tor (if not installed)
+sudo apt update
+sudo apt install tor
 
-# 4. بعد از نصب، دوباره لیست را چک کن
-pip list | grep stem
+# 4. Configure Tor
+sudo nano /etc/tor/torrc
+# Add these lines:
+# ControlPort 9051
+# CookieAuthentication 1
 
-# 5. حالا برنامه را اجرا کن
-python ip_rotator.py
+# 5. Restart Tor
+sudo systemctl restart tor
+
+# 6. Run the program
+python Ipcode.pyy
